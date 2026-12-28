@@ -138,11 +138,6 @@ export const run = async (script: string) => {
    *
    * @see https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/examples/run-solidity-contract.ts
    */
-  console.log('creating a new common chain')
-  const common = new Common({
-    chain: Chain.Goerli,
-    hardfork: Hardfork.Istanbul,
-  })
   console.log('creating a new vm instance')
   const vm = await VM.create({ common })
   console.log('creating a new account')
@@ -157,18 +152,17 @@ export const run = async (script: string) => {
   await insertAccount(vm, accountAddress)
 
   console.log('deploying contract')
-  // eslint-disable-next-line no-debugger
-  debugger // broken here atm
   const contractAddress = await deployContract(
     vm,
     accountPk,
-    Buffer.from(bytecode.object),
+    Buffer.from(bytecode.object.replace(/^0x/, ''), 'hex'),
   )
 
   console.log('Contract address:', contractAddress.toString())
 
   console.log('Creating sig hash')
-  const sigHash = new Interface(abi).getSighash('run')
+  const scriptInterface = new Interface(abi)
+  const sigHash = scriptInterface.getSighash('run')
 
   const result = await vm.evm.runCall({
     to: contractAddress,
@@ -178,8 +172,12 @@ export const run = async (script: string) => {
     block,
   })
 
-  // turn it into op codes
-  // run it in the evm
-  // return the result
-  return result.execResult.returnValue.toString()
+  if (result.execResult.exceptionError) {
+    throw result.execResult.exceptionError
+  }
+  const [value] = scriptInterface.decodeFunctionResult(
+    'run',
+    result.execResult.returnValue,
+  )
+  return String(value)
 }

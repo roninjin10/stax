@@ -1,6 +1,10 @@
 # ts-sol (experimental)
 
-experimental evm based library to use forge scripts in clientside code
+Follow the [playground setup](../../README.md#run-hello-world) to run [Hello, World!](./src/App.tsx) with `tsSol` and `run` from `@roninjin10/ts-sol`.
+
+## Design example
+
+The transfer walkthrough and installation examples below describe a proposed API. The `@ts-sol/core` package is still in design.
 
 1. Write a forge-like script
 

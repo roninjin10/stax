@@ -16,11 +16,28 @@
 
 Stax is a collection of open source libraries and experimental evm based packages and apps by roninjin10.
 
-## Currently being developed
+## Run Hello, World!
 
-The current project being developed is a forge inspired [clientside library codenamed ts-sol](https://github.com/roninjin10/stax/tree/main/docs/ts-sol).
+The [playground](./apps/ts-sol-playground/src/App.tsx) runs a Solidity script in a browser-local EVM. You can try it without connecting a wallet. Use Node.js 18, pnpm and Foundry's `forge` on your PATH. The [manifest](./package.json) specifies pnpm 7.18.2, while the [lockfile](./pnpm-lock.yaml) uses the pnpm 8 format. Use pnpm 8 to reuse the lockfile. Forge needs access to Solidity 0.8.17.
 
-1. Write a forge-like script
+From the repository root, install the workspace dependencies and build the two packages that provide the compiler plugin and runtime.
+
+```sh
+pnpm install
+pnpm --dir packages/babel-plugin-sol build
+pnpm --dir packages/ts-sol build
+pnpm --dir apps/ts-sol-playground dev
+```
+
+Open the local URL printed by Vite and select **Click to run tx**. The result should read **Hello, World!**. Select the button again to repeat the run, or **Retry** after an error.
+
+The playground imports `tsSol` and `run` from [`@roninjin10/ts-sol`](./packages/ts-sol/src/index.ts). The [Babel plugin](./packages/babel-plugin-sol/src/index.ts) compiles the tagged Solidity template with Forge. The browser calls `run` with the resulting bytecode and ABI.
+
+## Proposed transfer API
+
+This design example sketches a future workflow. The planned `@ts-sol/core` package and its `prepareMutate` and `mutate` functions are unavailable in this workspace.
+
+1. A proposed Forge-style script
 
 ```solidity
 // src/TransferAllMutation.s.sol
@@ -43,7 +60,7 @@ contract TransferAllMutation is Script {
 }
 ```
 
-2. Now execute that script in your clientside typescript code
+2. Proposed client code for the script
 
 ```typescript
 // src/index.ts

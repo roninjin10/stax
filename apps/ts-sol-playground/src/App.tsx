@@ -1,6 +1,5 @@
 import { run, tsSol } from '@roninjin10/ts-sol'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 
 const forgeScript = tsSol`
 contract Script {
@@ -10,28 +9,27 @@ contract Script {
 }
 `
 
-const w = window as any
-w.process = {
-  env: {
-    DEBUG: 'ethjs',
-  },
-}
-
 export const App = () => {
-  const [isEnabled, setIsEnabled] = useState(false)
-  const { data, error, isLoading } = useQuery(
+  const { data, error, isFetching, isError, refetch } = useQuery(
     ['helloWorldQuery'],
-    async () => {
-      return run(forgeScript)
-    },
-    { enabled: isEnabled },
+    () => run(forgeScript),
+    { enabled: false, retry: false },
   )
+
   return (
     <div>
-      <button onClick={() => setIsEnabled(!isEnabled)}>Click to run tx</button>
-      {isLoading && <div>Loading...</div>}
-      {error && <div>Error: {(error as Error).message}</div>}
-      {data && <div>{data}</div>}
+      <button type="button" disabled={isFetching} onClick={() => refetch()}>
+        {isError ? 'Retry' : 'Click to run tx'}
+      </button>
+      {isFetching ? (
+        <div role="status">Running...</div>
+      ) : isError ? (
+        <div role="alert">
+          {error instanceof Error ? error.message : 'The transaction failed.'}
+        </div>
+      ) : (
+        data && <div role="status">{data}</div>
+      )}
     </div>
   )
 }

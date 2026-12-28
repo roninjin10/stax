@@ -1,5 +1,3 @@
-export default (api) => {
-  return {
-    plugins: ['@roninjin10/babel-plugin-sol'],
-  }
+export default {
+  plugins: ['@roninjin10/babel-plugin-sol'],
 }

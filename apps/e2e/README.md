@@ -1,16 +1,11 @@
-This is a [wagmi](https://wagmi.sh) + [ConnectKit](https://docs.family.co/connectkit) + [Vite](https://vitejs.dev/) project bootstrapped with [`create-wagmi`](https://github.com/wagmi-dev/wagmi/tree/main/packages/create-wagmi)
+# E2E workspace
 
-# Getting Started
+This folder is unfinished. Its [package manifest](./package.json) has a placeholder test script and no dev server. The [source stub](./src/index.ts) only logs a message.
 
-Run `npm run dev` in your terminal, and then open [localhost:5173](http://localhost:5173) in your browser.
+To try the browser demo, follow the [playground prerequisites and build steps](../../README.md#run-hello-world). From the repository root, start the [playground](../ts-sol-playground/src/App.tsx) with this command.
 
-Once the webpage has loaded, changes made to files inside the `src/` directory (e.g. `src/App.tsx`) will automatically update the webpage.
+```sh
+pnpm --dir apps/ts-sol-playground dev
+```
 
-# Learn more
-
-To learn more about [Vite](https://vitejs.dev/), [ConnectKit](https://docs.family.co/connectkit) or [wagmi](https://wagmi.sh), check out the following resources:
-
-- [wagmi Documentation](https://wagmi.sh) – learn about wagmi Hooks and API.
-- [wagmi Examples](https://wagmi.sh/examples/connect-wallet) – a suite of simple examples using wagmi.
-- [ConnectKit Documentation](https://docs.family.co/connectkit) – learn more about ConnectKit (configuration, theming, advanced usage, etc).
-- [Vite Documentation](https://vitejs.dev/) – learn about Vite features and API.
+Select **Click to run tx** to see **Hello, World!**.

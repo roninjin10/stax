@@ -103,8 +103,8 @@ export default declare((api, options: Options) => {
   )
   const foundryTomlPath = nodePath.join(tempForgeProjectPath, 'foundry.toml')
   const foundryToml = `
-[profile.project]
-name = "temp-ts-sol-forge-project"
+[profile.default]
+evm_version = "istanbul"
 src = "src"
 solc = "${solc}"
 `
