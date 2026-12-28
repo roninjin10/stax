@@ -19,7 +19,7 @@
     "lint": "nx run-many --target=lint",
     "lint:check": "nx run-many --target=lint:check",
     "release": "pnpm publish -r --access=public",
-    "release:dry": "pnpm publish -r --access=public --dry-run"
+    "release:dry": "pnpm publish -r --access=public --dry-run --no-git-checks"
   },
   "license": "MIT",
   "packageManager": "pnpm@8.15.9",
