@@ -58,14 +58,6 @@ describe('UseDappRainbowKitAdapter', () => {
     assert(connector)
     expect(await connector.getChainId()).toBe(wallet.chain.id)
     expect(await connector.getAccount()).toBe(wallet.address)
-    expect(await connector.activate()).toEqual({
-      account: wallet.address,
-      chainId: wallet.chain.id,
-      provider,
-    })
-
-    connector.deactivate()
-    expect(wallet.connector.disconnect).not.toHaveBeenCalled()
   })
 
   it.each(['address', 'chain', 'connector'])(

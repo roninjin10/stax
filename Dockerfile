@@ -77,14 +77,7 @@ RUN mkdir manifests && \
 # but it is capable of running anything in the monorepo nonetheless
 # including the integration tests, unit tests, lint, any application
 # and dev servers, etc.   You can even develop completely in this image!
-# We start with playwright image purely for convenience.  This image
-# has all the dependencies we need to build the monorepo and run the
-# integration tests.  We would ideally use a smaller image such as
-# node-alpine with the exact same node version as our nvmrc file
-# this node version doesn't exctly match our nvmrce file and we should
-# fix that.  I tried to install with nvm but it was a pain and I gave up
-# for now
-# foundryup needs glibc 2.34 or newer.
+# Foundry needs glibc >= 2.34. Keep Node 18 and use Debian Bookworm.
 FROM node:18.20.8-bookworm@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4d943498556716d3783 as monorepo
 
 ENV PATH "$PATH:/root/.foundry/bin"

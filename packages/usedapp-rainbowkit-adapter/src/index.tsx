@@ -1,31 +1,8 @@
 import { useEthers } from '@usedapp/core'
-import { AbstractConnector } from '@web3-react/abstract-connector'
-import type { providers } from 'ethers'
 import { useEffect } from 'react'
 import { useAccount, useNetwork } from 'wagmi'
 
-class UseDappConnector extends AbstractConnector {
-  constructor(
-    private readonly chainId: number,
-    private readonly address: string,
-    public readonly getProvider: () => Promise<providers.JsonRpcProvider>,
-    public readonly deactivate: () => void,
-  ) {
-    super()
-  }
-
-  getChainId = async () => this.chainId
-  getAccount = async () => this.address
-  activate = async () => {
-    const provider = await this.getProvider()
-    await provider.ready
-    return {
-      account: this.address,
-      chainId: this.chainId,
-      provider,
-    }
-  }
-}
+import { UseDappConnector } from './connector'
 
 /**
  * Connects RainbowKit to useDapp
@@ -50,9 +27,6 @@ export const UseDappRainbowKitAdapter: React.FC = () => {
           chain.id,
           address,
           connector.getProvider.bind(connector),
-          () => {
-            // we don't want to actually disconnect here because it would cause issues with the rainbowkit connection
-          },
         ),
       )
     })
