@@ -106,14 +106,11 @@ RUN pnpm i --frozen-lockfile
 # set NODE_ENV after installing so dev deps get installed
 ENV NODE_ENV=production
 
-# copy rest of repo and buildd
 COPY . .
-# remove rust which is built in it's own seperate step for now
-# later we want to add rust to this image
-RUN rm -rf apps/forgecli
 
-# build all apps and packages
-RUN pnpm build && rm -rf node_modules/.cache
+# This stage supplies only the Node and nginx images. Keep the Cargo workspace
+# intact for Nx discovery, and leave both Rust targets to the native build.
+RUN pnpm nx run-many --target=build --exclude=forgecli,dfs_optimizer && rm -rf node_modules/.cache
 
 CMD ["pnpm", "nx", "run-many", "--targets=test,lint,typecheck", "--all", "--parallel"]
 

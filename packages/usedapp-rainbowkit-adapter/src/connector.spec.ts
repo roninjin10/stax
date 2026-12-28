@@ -1,5 +1,6 @@
 import { providers } from 'ethers'
 import { expect, it, vi } from 'vitest'
+
 import { UseDappConnector } from './connector'
 
 const account = '0x1234'

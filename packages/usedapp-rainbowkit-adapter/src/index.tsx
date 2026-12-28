@@ -1,6 +1,7 @@
 import { useEthers } from '@usedapp/core'
 import { useEffect } from 'react'
 import { useAccount, useNetwork } from 'wagmi'
+
 import { UseDappConnector } from './connector'
 
 /**
