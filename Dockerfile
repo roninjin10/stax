@@ -80,11 +80,8 @@ RUN mkdir manifests && \
 # We start with playwright image purely for convenience.  This image
 # has all the dependencies we need to build the monorepo and run the
 # integration tests.  We would ideally use a smaller image such as
-# node-alpine with the exact same node version as our nvmrc file
-# this node version doesn't exctly match our nvmrce file and we should
-# fix that.  I tried to install with nvm but it was a pain and I gave up
-# for now
-FROM node:18.12.1-bullseye as monorepo
+# Foundry needs glibc >= 2.34. Keep Node 18 and use Debian Bookworm.
+FROM node:18.20.8-bookworm as monorepo
 
 ENV PATH "$PATH:/root/.foundry/bin"
 ENV NX_DAEMON=false
