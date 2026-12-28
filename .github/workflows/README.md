@@ -26,7 +26,7 @@ Runs the typechecker. Since build is done (faster) with babel typechecker must b
 
 ### docker.yml
 
-Builds docker container and deploys to dockerhub on release
+Builds Docker images on pull requests, main pushes and releases. To publish both images to Docker Hub, run this workflow manually on `main` with `publish` enabled.
 
 ### publish.yml
 

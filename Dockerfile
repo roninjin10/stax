@@ -95,7 +95,7 @@ RUN curl -L https://foundry.paradigm.xyz | bash && \
   forge --version && \
   anvil --version && \
   cast --version && \
-  npm i pnpm@7.26.2 --global
+  npm i pnpm@8.15.9 --global
 
 WORKDIR /monorepo
 
@@ -344,7 +344,7 @@ RUN apt-get update && apt-get install -y \
   curl -L https://foundry.paradigm.xyz | bash && \
   foundryup && forge --version && anvil --version && cast --version && \
   # Install pnpm to install node modules
-  npm i pnpm@7.26.2 --global
+  npm i pnpm@8.15.9 --global
 
 WORKDIR /monorepo
 

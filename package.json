@@ -22,7 +22,7 @@
     "release:dry": "pnpm publish -r --access=public --dry-run"
   },
   "license": "MIT",
-  "packageManager": "pnpm@7.18.2",
+  "packageManager": "pnpm@8.15.9",
   "dependencies": {
     "@nrwl/nx-cloud": "^15.0.3",
     "dotenv": "^16.0.3",
