@@ -13,7 +13,9 @@ vi.mock('@roninjin10/ts-sol', () => ({
 afterEach(cleanup)
 
 it('runs only on demand and retries or repeats with one click', async () => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
   let finish!: (result: string) => void
   vi.mocked(run)
     .mockRejectedValueOnce(new Error('Run failed'))

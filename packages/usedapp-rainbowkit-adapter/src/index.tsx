@@ -9,7 +9,7 @@ class UseDappConnector extends AbstractConnector {
     private readonly chainId: number,
     private readonly address: string,
     public readonly getProvider: () => Promise<providers.JsonRpcProvider>,
-    public readonly deactivate: () => Promise<void>,
+    public readonly deactivate: () => void,
   ) {
     super()
   }

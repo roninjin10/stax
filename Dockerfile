@@ -84,7 +84,8 @@ RUN mkdir manifests && \
 # this node version doesn't exctly match our nvmrce file and we should
 # fix that.  I tried to install with nvm but it was a pain and I gave up
 # for now
-FROM node:18.12.1-bullseye as monorepo
+# foundryup needs glibc 2.34 or newer.
+FROM node:18.20.8-bookworm@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4d943498556716d3783 as monorepo
 
 ENV PATH "$PATH:/root/.foundry/bin"
 ENV NX_DAEMON=false
