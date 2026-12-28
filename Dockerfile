@@ -77,15 +77,14 @@ RUN mkdir manifests && \
 # but it is capable of running anything in the monorepo nonetheless
 # including the integration tests, unit tests, lint, any application
 # and dev servers, etc.   You can even develop completely in this image!
+# We start with playwright image purely for convenience.  This image
+# has all the dependencies we need to build the monorepo and run the
+# integration tests.  We would ideally use a smaller image such as
 # Foundry needs glibc >= 2.34. Keep Node 18 and use Debian Bookworm.
-FROM node:18.20.8-bookworm@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4d943498556716d3783 as monorepo
+FROM node:18.20.8-bookworm as monorepo
 
 ENV PATH "$PATH:/root/.foundry/bin"
 ENV NX_DAEMON=false
-
-# Nx needs Cargo for both Rust workspace members, including graph discovery.
-RUN apt-get update && apt-get install -y --no-install-recommends cargo rust-clippy && \
-  rm -rf /var/lib/apt/lists/*
 
 # Add the Foundry CLI to the PATH and do a quick test to make sure it's installed to path
 RUN curl -L https://foundry.paradigm.xyz | bash && \
@@ -109,8 +108,9 @@ ENV NODE_ENV=production
 
 COPY . .
 
-# build all apps and packages
-RUN pnpm build && rm -rf node_modules/.cache
+# This stage supplies only the Node and nginx images. Keep the Cargo workspace
+# intact for Nx discovery, and leave both Rust targets to the native build.
+RUN pnpm nx run-many --target=build --exclude=forgecli,dfs_optimizer && rm -rf node_modules/.cache
 
 CMD ["pnpm", "nx", "run-many", "--targets=test,lint,typecheck", "--all", "--parallel"]
 
