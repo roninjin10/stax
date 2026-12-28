@@ -80,16 +80,16 @@ RUN mkdir manifests && \
 # We start with playwright image purely for convenience.  This image
 # has all the dependencies we need to build the monorepo and run the
 # integration tests.  We would ideally use a smaller image such as
-# Foundry needs glibc >= 2.34. Keep Node 18 and use Debian Bookworm.
+# Reuse the multi-architecture distribution instead of downloading an installer at build time.
+FROM ghcr.io/foundry-rs/foundry:stable@sha256:043752653d5be351c71709091b3db97c4421c907eb40ea294195e7f532aadf46 AS foundry-tools
+
+# The Foundry binaries require glibc >= 2.34.
 FROM node:18.20.8-bookworm as monorepo
 
-ENV PATH "$PATH:/root/.foundry/bin"
 ENV NX_DAEMON=false
 
-# Add the Foundry CLI to the PATH and do a quick test to make sure it's installed to path
-RUN curl -L https://foundry.paradigm.xyz | bash && \
-  foundryup && \
-  forge --version && \
+COPY --from=foundry-tools /usr/local/bin/forge /usr/local/bin/anvil /usr/local/bin/cast /usr/local/bin/
+RUN forge --version && \
   anvil --version && \
   cast --version && \
   npm i pnpm@8.15.9 --global
