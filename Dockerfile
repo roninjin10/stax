@@ -90,6 +90,10 @@ FROM node:18.20.8-bookworm@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4
 ENV PATH "$PATH:/root/.foundry/bin"
 ENV NX_DAEMON=false
 
+# Nx needs Cargo for both Rust workspace members, including graph discovery.
+RUN apt-get update && apt-get install -y --no-install-recommends cargo rust-clippy && \
+  rm -rf /var/lib/apt/lists/*
+
 # Add the Foundry CLI to the PATH and do a quick test to make sure it's installed to path
 RUN curl -L https://foundry.paradigm.xyz | bash && \
   foundryup && \
@@ -110,11 +114,7 @@ RUN pnpm i --frozen-lockfile
 # set NODE_ENV after installing so dev deps get installed
 ENV NODE_ENV=production
 
-# copy rest of repo and buildd
 COPY . .
-# remove rust which is built in it's own seperate step for now
-# later we want to add rust to this image
-RUN rm -rf apps/forgecli
 
 # build all apps and packages
 RUN pnpm build && rm -rf node_modules/.cache
